@@ -19,6 +19,12 @@ export default defineConfig({
     solidStart({
       extensions: ["mdx", "md"]
     }),
-    nitro()
+    nitro({
+      prerender: {
+        crawlLinks: true,
+        routes: ["/"],
+        failOnError: false
+      }
+    })
   ]
 });

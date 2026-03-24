@@ -1,0 +1,35 @@
+export const meta = {
+  title: "Building with MDX",
+  date: "2024-03-22",
+  excerpt: "Learn how to combine Markdown and JSX to create rich, interactive content for your blog.",
+};
+
+# Building with MDX
+
+MDX is a powerful format that lets you write JSX in your Markdown documents. This means you can use React components, or in our case, Solid components, directly in your blog posts.
+
+## What is MDX?
+
+MDX allows you to import and use components within your Markdown content. This opens up a world of possibilities for interactive documentation and blog posts.
+
+## Benefits
+
+- **Interactive content** - Embed live examples
+- **Component reuse** - Use your existing component library
+- **Flexibility** - Mix prose and code seamlessly
+
+## Example
+
+Here's a simple example of using a component in MDX:
+
+```jsx
+import MyComponent from "~/components/MyComponent";
+
+# My Blog Post
+
+Here's some text, and here's a component:
+
+<MyComponent />
+```
+
+Happy writing!

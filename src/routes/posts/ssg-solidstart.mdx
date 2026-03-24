@@ -1,0 +1,45 @@
+export const meta = {
+  title: "SSG with SolidStart",
+  date: "2024-03-24",
+  excerpt: "Understanding static site generation and how to configure your SolidStart app for optimal performance.",
+};
+
+# SSG with SolidStart
+
+Static Site Generation (SSG) is a powerful technique that pre-renders your pages at build time. This results in fast-loading pages that can be served from a CDN.
+
+## How SSG Works
+
+When you build your SolidStart application with SSG enabled, all your routes are rendered to static HTML files. This means:
+
+- **Fast initial load** - No server rendering required
+- **CDN-friendly** - Serve from anywhere in the world
+- **SEO-friendly** - Full HTML content for search engines
+
+## Configuration
+
+To enable SSG in SolidStart, you configure your `app.config.ts`:
+
+```typescript
+export default defineConfig({
+  ssr: false,
+});
+```
+
+Or use prerender for specific routes:
+
+```typescript
+export default defineConfig({
+  prerender: {
+    routes: ["/", "/about", "/posts"],
+  },
+});
+```
+
+## Best Practices
+
+1. Use SSG for content that doesn't change often
+2. Combine with client-side data fetching for dynamic content
+3. Consider ISR (Incremental Static Regeneration) for semi-dynamic content
+
+That's it! Your site is now statically generated and ready for deployment.
