@@ -2,15 +2,19 @@ import { Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
 import { Suspense } from "solid-js";
 import "./app.css";
+import Header from "./components/Header";
 
 export default function App() {
   return (
     <Router
       root={props => (
-        <main>
-          <a href="/">Index</a>
-          <a href="/about">About</a>
-          <Suspense>{props.children}</Suspense>
+        <main class="min-h-screen">
+          <div class="max-w-4xl mx-auto">
+            <Header />
+            <div class="py-4">
+              <Suspense>{props.children}</Suspense>
+            </div>
+          </div>
         </main>
       )}
     >
