@@ -11,8 +11,12 @@ export default function App() {
         <main class="min-h-screen">
           <div class="max-w-4xl mx-auto">
             <Header />
-            <div class="py-4">
-              <Suspense>{props.children}</Suspense>
+            <div class="py-4 px-4">
+              <Suspense>
+                <div class="prose prose-slate max-w-none">
+                  {props.children}
+                </div>
+              </Suspense>
             </div>
           </div>
         </main>
