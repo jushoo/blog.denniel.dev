@@ -36,10 +36,10 @@ export default function PostsIndexPage() {
   return (
     <div class="w-full mx-auto">
       <h1 class="text-3xl font-bold mb-8">All Posts</h1>
-      <div class="space-y-8">
+      <div class="grid gap-6">
         {sortedPosts.length > 0 ? (
           sortedPosts.map((post) => (
-            <article class="border-b border-gray-200 pb-8 last:border-0">
+            <article class="bg-white rounded-lg border-2 border-gray-300 p-6 hover:border-gray-400 transition-colors">
               <a href={post.path} class="block hover:opacity-80 transition-opacity">
                 <h2 class="text-2xl font-semibold text-blue-600 hover:text-blue-800 mb-2">
                   {post.title}
@@ -51,7 +51,7 @@ export default function PostsIndexPage() {
               <p class="text-gray-700 leading-relaxed">{post.excerpt}</p>
               <a
                 href={post.path}
-                class="inline-block mt-3 text-blue-600 hover:text-blue-800 font-medium text-sm hover:underline"
+                class="inline-block mt-4 text-blue-600 hover:text-blue-800 font-medium text-sm hover:underline"
               >
                 Read more →
               </a>

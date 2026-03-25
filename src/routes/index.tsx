@@ -37,20 +37,17 @@ export default function IndexPage() {
   return (
     <div class="w-full mx-auto">
       <h2 class="text-2xl font-bold mb-6">Recent posts:</h2>
-      <div class="space-y-6">
+      <div class="space-y-2">
         {sortedPosts.length > 0 ? (
           sortedPosts.map((post) => (
-            <article class="border-b border-gray-200 pb-6 last:border-0">
-              <a href={post.path} class="block hover:opacity-80 transition-opacity">
-                <h3 class="text-xl font-semibold text-blue-600 hover:text-blue-800 mb-2">
-                  {post.title}
-                </h3>
-              </a>
-              <time class="text-sm text-gray-500 mb-2 block">
+            <a href={post.path} class="flex items-center justify-between py-2 border-b border-gray-200 last:border-0 hover:bg-gray-50 px-2 -mx-2 rounded transition-colors">
+              <span class="text-blue-600 hover:text-blue-800 font-medium truncate mr-4">
+                {post.title}
+              </span>
+              <time class="text-sm text-gray-500 shrink-0">
                 {formatDate(post.date)}
               </time>
-              <p class="text-gray-700 leading-relaxed">{post.excerpt}</p>
-            </article>
+            </a>
           ))
         ) : (
           <p class="text-gray-500">No posts yet. Check back soon!</p>
