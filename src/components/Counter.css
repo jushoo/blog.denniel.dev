@@ -1,21 +1,36 @@
+:root {
+  --button-color: #335d92;
+  --button-bg: rgba(68, 107, 158, 0.1);
+  --button-border: rgba(68, 107, 158, 0);
+  --button-bg-active: rgba(68, 107, 158, 0.2);
+}
+
+.dark {
+  --button-color: #60a5fa;
+  --button-bg: rgba(96, 165, 250, 0.2);
+  --button-border: rgba(96, 165, 250, 0);
+  --button-bg-active: rgba(96, 165, 250, 0.3);
+}
+
 .increment {
   font-family: inherit;
   font-size: inherit;
   padding: 1em 2em;
-  color: #335d92;
-  background-color: rgba(68, 107, 158, 0.1);
+  color: var(--button-color);
+  background-color: var(--button-bg);
   border-radius: 2em;
-  border: 2px solid rgba(68, 107, 158, 0);
+  border: 2px solid var(--button-border);
   outline: none;
   width: 200px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .increment:focus {
-  border: 2px solid #335d92;
+  border: 2px solid var(--button-color);
 }
 
 .increment:active {
-  background-color: rgba(68, 107, 158, 0.2);
+  background-color: var(--button-bg-active);
 }
