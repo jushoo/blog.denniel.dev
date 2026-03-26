@@ -11,9 +11,9 @@ export default function IndexPage() {
           sortedPosts.map((post) => (
             <a
               href={post.path}
-              class="flex items-center justify-between py-2 border-b border-gray-200 dark:border-slate-700 last:border-0 hover:bg-gray-50 dark:hover:bg-slate-800 px-2 -mx-2 rounded transition-colors"
+              class="flex items-center justify-between py-2 border-b border-gray-200 dark:border-slate-200 last:border-0 hover:bg-gray-50 dark:hover:bg-slate-800 px-2 -mx-2 rounded transition-colors"
             >
-              <span class="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 font-medium truncate mr-4">
+              <span class="text-slate-600 hover:text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-600 dark:text-slate-400 dark:hover:text-slate-200 dark:decoration-slate-600 dark:hover:decoration-slate-400 font-medium truncate mr-4">
                 {post.title}
               </span>
               <time class="text-sm text-gray-500 dark:text-slate-400 shrink-0">
@@ -30,7 +30,7 @@ export default function IndexPage() {
       <div class="mt-8">
         <a
           href="/posts"
-          class="inline-block text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 font-medium hover:underline"
+          class="inline-block text-slate-600 hover:text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-600 dark:text-slate-400 dark:hover:text-slate-200 dark:decoration-slate-600 dark:hover:decoration-slate-400 font-medium"
         >
           View all posts →
         </a>
