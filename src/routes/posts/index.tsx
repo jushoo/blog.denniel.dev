@@ -1,37 +1,7 @@
-interface PostMeta {
-  title: string;
-  date: string;
-  excerpt: string;
-}
-
-interface PostModule {
-  meta: PostMeta;
-}
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-}
+import { formatDate, getPosts } from '../../lib/utils';
 
 export default function PostsIndexPage() {
-  const posts = import.meta.glob<PostModule>('/src/routes/posts/*.mdx', {
-    eager: true,
-  });
-
-  const sortedPosts = Object.entries(posts)
-    .map(([path, module]) => {
-      const slug = path.replace('/src/routes/posts/', '').replace('.mdx', '');
-      return {
-        ...module.meta,
-        slug,
-        path: `/posts/${slug}`,
-      };
-    })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const sortedPosts = getPosts();
 
   return (
     <div class="w-full mx-auto">
